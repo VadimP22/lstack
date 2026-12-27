@@ -1,0 +1,4 @@
+interface:
+  display_name: "Align"
+  short_description: "Clarify a task with codebase research, options, and file briefs before any work starts"
+  default_prompt: "Use $align to align with me on this task before implementing anything. Do not start work until I give an explicit command."

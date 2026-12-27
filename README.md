@@ -10,6 +10,7 @@ subagents on the current thread's model.
 
 | Skill | Say | What it does |
 |---|---|---|
+| `align` | "align" | Aligns on the task before implementation: researches the codebase, clarifies in rounds with ready-made options, and shows a file-impact brief after each feedback round; never starts work without an explicit command. |
 | `full-send` | "full send" | Takes a change to a fast-forward merge into the default branch with nobody watching: proves it, reviews it with `sol-loop`, commits it, checks it, merges it, and updates a linked issue. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops with the feature branch ready until you approve the merge. |
 | `council` | "council" | Gets review from three delegates on the same model as the current T3 Code thread, and loops until they agree. |
