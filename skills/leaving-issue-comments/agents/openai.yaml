@@ -1,0 +1,4 @@
+interface:
+  display_name: "Leaving Issue Comments"
+  short_description: "Format agent-authored issue comments"
+  default_prompt: "Use $leaving-issue-comments when posting this comment on my behalf."

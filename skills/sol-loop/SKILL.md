@@ -5,17 +5,23 @@ description: Use when the user says "sol loop".
 
 # sol-loop
 
-Have a second model review your code in a loop before (or after) opening a PR.
+Have a second reviewer on the same model as the current T3 Code thread review
+your code in a loop before (or after) committing on a feature branch.
 
 Make the smallest possible changes to satisfy the reviewer. Push back on scope
-creep. If the PR size starts to grow meaningfully from review changes, stop
+creep. If the branch diff starts to grow meaningfully from review changes, stop
 immediately.
 
 ## Reviewer
 
-Use OpenAI's latest GPT Sol model (via `delegate_task` with `role: "review"` in
-T3 Code, or a native Sol subagent outside T3), unless the user names another
-model. One reviewer at a time; it must not start subagents.
+Use T3 Code's subagent mechanism: call `delegate_task` with `role: "review"`.
+Do not use native subagents or subagents from other harnesses. Omit model,
+provider, and option overrides (or pass the current thread's provider and
+model) so the reviewer inherits the same model and settings as this thread.
+One reviewer at a time; it must not start subagents.
+
+Never push to `origin`; pushing is left to the user. Do not post issue comments
+or create PRs. Report only in the thread, in Russian.
 
 ## Budget
 
@@ -28,15 +34,15 @@ model. One reviewer at a time; it must not start subagents.
 
 Check `git status --short` and keep unrelated changes out of scope (stop and
 ask if they overlap). Find the base commit (`git merge-base HEAD
-origin/<base-branch>` after `git fetch origin`, or `HEAD` for uncommitted work
-only). Run the relevant checks before sending for review.
+<default-branch>` for the repository's default branch, or `HEAD` for uncommitted
+work only). Run the relevant checks before sending for review.
 
 ## 2. Review brief
 
 Send this brief in round 1:
 
 ```
-Review only. Do not edit, commit, push, comment on PRs, or start subagents.
+Review only. Do not edit, commit, push, comment on issues, or start subagents.
 Repo: <abs path>
 Base: <sha> (diff with `git diff <base> [-- <paths>]`, plus untracked files in `git status --short`)
 Intent: <1-2 sentences>
@@ -65,8 +71,9 @@ or bare "add a test" asks are nits no matter how they are labeled.
 - **Disagree:** Reply with concrete evidence (`file:line`, test, or output).
 - **Nit or out of scope:** Decline in one line and note it as a follow-up.
 
-Re-run checks and `git diff --shortstat <base>`. If the PR grew meaningfully
-from review changes, stop immediately and check with the user before doing more.
+Re-run checks and `git diff --shortstat <base>`. If the branch diff grows
+meaningfully from review changes, stop immediately and check with the user
+before doing more.
 
 ## 4. Follow-up rounds
 
@@ -84,10 +91,6 @@ each old ID as `resolved` or `still open: <reason>`.
 - **Stuck or out of rounds:** Summarize both sides in 2-3 lines each and let
   the user decide. Hitting the round limit is not approval.
 
-Do not push during the loop. Push after approval only if asked. When pushing to
-a PR, add above the model blurb:
-
-`Reviewed with sol-loop: <N> rounds with <model display name>. Verdict: approved.`
-
-Summarize: rounds, model used, diff size before/after, what changed, declined
-findings, and whether you pushed.
+Never push. Report the outcome in the thread in Russian: rounds, model used,
+diff size before/after, what changed, declined findings, and confirmation that
+nothing was pushed.
